@@ -1,0 +1,50 @@
+#include <string>
+#include <vector>
+
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
+void count_down() {
+    int acc = 0;
+    for (int i = 8; i > 0; --i) acc += i;
+    (void)acc;
+}
+
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
+}
+
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}
+
+extern "C" int silver_boulder();
+extern "C" void ivory_fjord();
+extern "C" void eager_canyon();
+
+int main() {
+    digit_product();
+    count_down();
+    square_value();
+    fibonacci_sum();
+    ivory_fjord();
+    eager_canyon();
+    return silver_boulder();
+}
