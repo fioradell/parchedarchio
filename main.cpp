@@ -1,16 +1,6 @@
 #include <string>
 #include <vector>
 
-void digit_product() {
-    int n = 2345;
-    int product = 1;
-    while (n > 0) {
-        product *= (n % 10);
-        n /= 10;
-    }
-    (void)product;
-}
-
 void count_down() {
     int acc = 0;
     for (int i = 8; i > 0; --i) acc += i;
@@ -40,14 +30,6 @@ void arithmetic_sum() {
     int last = first + diff * (count - 1);
     int total = (first + last) * count / 2;
     (void)total;
-}
-
-void pick_max() {
-    int a = 17, b = 42, c = 8;
-    int m = a;
-    if (b > m) m = b;
-    if (c > m) m = c;
-    (void)m;
 }
 
 void count_zeros() {
@@ -89,18 +71,17 @@ extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
 
 int main() {
-    digit_product();
     count_down();
     square_value();
     fibonacci_sum();
     arithmetic_sum();
-    pick_max();
     count_zeros();
     geometric_sum();
     small_factorial();
     sort_small();
     ivory_fjord();
     eager_canyon();
+    return silver_boulder();
     return silver_boulder();
     return silver_boulder();
     return silver_boulder();
