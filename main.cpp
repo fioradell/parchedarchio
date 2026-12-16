@@ -35,6 +35,21 @@ void fibonacci_sum() {
     (void)acc;
 }
 
+void arithmetic_sum() {
+    int first = 3, diff = 4, count = 9;
+    int last = first + diff * (count - 1);
+    int total = (first + last) * count / 2;
+    (void)total;
+}
+
+void pick_max() {
+    int a = 17, b = 42, c = 8;
+    int m = a;
+    if (b > m) m = b;
+    if (c > m) m = c;
+    (void)m;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -44,7 +59,10 @@ int main() {
     count_down();
     square_value();
     fibonacci_sum();
+    arithmetic_sum();
+    pick_max();
     ivory_fjord();
     eager_canyon();
+    return silver_boulder();
     return silver_boulder();
 }
