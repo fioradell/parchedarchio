@@ -1,12 +1,6 @@
 #include <string>
 #include <vector>
 
-void count_down() {
-    int acc = 0;
-    for (int i = 8; i > 0; --i) acc += i;
-    (void)acc;
-}
-
 void square_value() {
     int x = 12;
     int square = x * x;
@@ -30,13 +24,6 @@ void arithmetic_sum() {
     int last = first + diff * (count - 1);
     int total = (first + last) * count / 2;
     (void)total;
-}
-
-void count_zeros() {
-    int n = 102030;
-    int zeros = 0;
-    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
-    (void)zeros;
 }
 
 void geometric_sum() {
@@ -71,16 +58,15 @@ extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
 
 int main() {
-    count_down();
     square_value();
     fibonacci_sum();
     arithmetic_sum();
-    count_zeros();
     geometric_sum();
     small_factorial();
     sort_small();
     ivory_fjord();
     eager_canyon();
+    return silver_boulder();
     return silver_boulder();
     return silver_boulder();
     return silver_boulder();
