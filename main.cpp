@@ -64,6 +64,26 @@ void geometric_sum() {
     (void)acc;
 }
 
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
+void sort_small() {
+    int values[4] = {9, 3, 7, 1};
+    for (int i = 0; i < 4; ++i) {
+        for (int j = i + 1; j < 4; ++j) {
+            if (values[j] < values[i]) {
+                int t = values[i];
+                values[i] = values[j];
+                values[j] = t;
+            }
+        }
+    }
+    (void)values[0];
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -77,8 +97,11 @@ int main() {
     pick_max();
     count_zeros();
     geometric_sum();
+    small_factorial();
+    sort_small();
     ivory_fjord();
     eager_canyon();
+    return silver_boulder();
     return silver_boulder();
     return silver_boulder();
     return silver_boulder();
