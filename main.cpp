@@ -1,6 +1,28 @@
 #include <string>
 #include <vector>
 
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
+void count_down() {
+    int acc = 0;
+    for (int i = 8; i > 0; --i) acc += i;
+    (void)acc;
+}
+
+void square_value() {
+    int x = 12;
+    int square = x * x;
+    (void)square;
+}
+
 void fibonacci_sum() {
     int f0 = 0, f1 = 1;
     int acc = 0;
@@ -13,22 +35,18 @@ void fibonacci_sum() {
     (void)acc;
 }
 
-void arithmetic_sum() {
-    int first = 3, diff = 4, count = 9;
-    int last = first + diff * (count - 1);
-    int total = (first + last) * count / 2;
-    (void)total;
-}
-
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
 
 int main() {
+    digit_product();
+    count_down();
+    square_value();
     fibonacci_sum();
-    arithmetic_sum();
     ivory_fjord();
     eager_canyon();
+    return silver_boulder();
     return silver_boulder();
     return silver_boulder();
     return silver_boulder();
