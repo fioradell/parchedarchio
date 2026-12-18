@@ -50,6 +50,20 @@ void pick_max() {
     (void)m;
 }
 
+void count_zeros() {
+    int n = 102030;
+    int zeros = 0;
+    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
+    (void)zeros;
+}
+
+void geometric_sum() {
+    int acc = 0;
+    int term = 1;
+    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
+    (void)acc;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -61,8 +75,11 @@ int main() {
     fibonacci_sum();
     arithmetic_sum();
     pick_max();
+    count_zeros();
+    geometric_sum();
     ivory_fjord();
     eager_canyon();
+    return silver_boulder();
     return silver_boulder();
     return silver_boulder();
     return silver_boulder();
