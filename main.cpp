@@ -20,27 +20,6 @@ void arithmetic_sum() {
     (void)total;
 }
 
-void geometric_sum() {
-    int acc = 0;
-    int term = 1;
-    for (int i = 0; i < 8; ++i) { acc += term; term *= 2; }
-    (void)acc;
-}
-
-void sort_small() {
-    int values[4] = {9, 3, 7, 1};
-    for (int i = 0; i < 4; ++i) {
-        for (int j = i + 1; j < 4; ++j) {
-            if (values[j] < values[i]) {
-                int t = values[i];
-                values[i] = values[j];
-                values[j] = t;
-            }
-        }
-    }
-    (void)values[0];
-}
-
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -48,8 +27,6 @@ extern "C" void eager_canyon();
 int main() {
     fibonacci_sum();
     arithmetic_sum();
-    geometric_sum();
-    sort_small();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
