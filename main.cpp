@@ -102,6 +102,33 @@ void check_rotation_of_string() {
     (void)shift;
 }
 
+void digit_product() {
+    int n = 2345;
+    int product = 1;
+    while (n > 0) {
+        product *= (n % 10);
+        n /= 10;
+    }
+    (void)product;
+}
+
+void polygon_centroid_scaled() {
+    long long xs[4] = {0, 6, 6, 0};
+    long long ys[4] = {0, 0, 4, 4};
+    long long twice_area = 0, cx_sum = 0, cy_sum = 0;
+    for (int i = 0; i < 4; ++i) {
+        int j = (i + 1) % 4;
+        long long cross = xs[i] * ys[j] - xs[j] * ys[i];
+        twice_area += cross;
+        cx_sum += (xs[i] + xs[j]) * cross;
+        cy_sum += (ys[i] + ys[j]) * cross;
+    }
+    long long scaled_x = twice_area != 0 ? cx_sum * 100 / (3 * twice_area) : 0;
+    long long scaled_y = twice_area != 0 ? cy_sum * 100 / (3 * twice_area) : 0;
+    long long result = scaled_x * 1000 + scaled_y;
+    (void)result;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -113,6 +140,8 @@ int main() {
     count_negative_numbers_sorted_grid();
     sort_by_frequency_then_value();
     check_rotation_of_string();
+    digit_product();
+    polygon_centroid_scaled();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
