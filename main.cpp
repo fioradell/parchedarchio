@@ -129,6 +129,31 @@ void polygon_centroid_scaled() {
     (void)result;
 }
 
+void rotate_string_left_by_k() {
+    std::string s = "abcdefg";
+    int k = 3;
+    if (!s.empty()) {
+        std::size_t shift = static_cast<std::size_t>(k) % s.size();
+        std::string rotated = s.substr(shift) + s.substr(0, shift);
+        s = rotated;
+    }
+    (void)s;
+}
+
+void find_max_subarray_kadane() {
+    std::vector<int> nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+    int current = nums[0], best = nums[0];
+    int best_start = 0, start = 0, best_end = 0;
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        if (current + nums[i] < nums[i]) { current = nums[i]; start = static_cast<int>(i); }
+        else current += nums[i];
+        if (current > best) { best = current; best_start = start; best_end = static_cast<int>(i); }
+    }
+    (void)best;
+    (void)best_start;
+    (void)best_end;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -142,6 +167,8 @@ int main() {
     check_rotation_of_string();
     digit_product();
     polygon_centroid_scaled();
+    rotate_string_left_by_k();
+    find_max_subarray_kadane();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
