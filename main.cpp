@@ -66,6 +66,42 @@ void count_negative_numbers_sorted_grid() {
     (void)result;
 }
 
+void sort_by_frequency_then_value() {
+    std::vector<int> nums = {4, 1, 4, 2, 1, 4, 3, 2, 1, 5};
+    int freq[6] = {0};
+    for (int x : nums) ++freq[x];
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        int key = nums[i];
+        std::size_t j = i;
+        while (j > 0) {
+            int prev = nums[j - 1];
+            bool move = freq[prev] < freq[key] || (freq[prev] == freq[key] && prev < key);
+            if (!move) break;
+            nums[j] = prev;
+            --j;
+        }
+        nums[j] = key;
+    }
+    std::string out;
+    for (int x : nums) out += std::to_string(x);
+    (void)out;
+}
+
+void check_rotation_of_string() {
+    std::string a = "waterbottle", b = "erbottlewat";
+    bool rotation = false;
+    if (a.size() == b.size() && !a.empty()) {
+        std::string doubled = a + a;
+        rotation = doubled.find(b) != std::string::npos;
+    }
+    int shift = -1;
+    for (std::size_t k = 0; k < a.size() && rotation; ++k) {
+        if (a.substr(k) + a.substr(0, k) == b) { shift = static_cast<int>(k); break; }
+    }
+    (void)rotation;
+    (void)shift;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -75,6 +111,8 @@ int main() {
     encode_base32_text();
     compute_moving_average();
     count_negative_numbers_sorted_grid();
+    sort_by_frequency_then_value();
+    check_rotation_of_string();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
