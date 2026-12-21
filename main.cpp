@@ -66,27 +66,6 @@ void count_negative_numbers_sorted_grid() {
     (void)result;
 }
 
-void sort_by_frequency_then_value() {
-    std::vector<int> nums = {4, 1, 4, 2, 1, 4, 3, 2, 1, 5};
-    int freq[6] = {0};
-    for (int x : nums) ++freq[x];
-    for (std::size_t i = 1; i < nums.size(); ++i) {
-        int key = nums[i];
-        std::size_t j = i;
-        while (j > 0) {
-            int prev = nums[j - 1];
-            bool move = freq[prev] < freq[key] || (freq[prev] == freq[key] && prev < key);
-            if (!move) break;
-            nums[j] = prev;
-            --j;
-        }
-        nums[j] = key;
-    }
-    std::string out;
-    for (int x : nums) out += std::to_string(x);
-    (void)out;
-}
-
 void check_rotation_of_string() {
     std::string a = "waterbottle", b = "erbottlewat";
     bool rotation = false;
@@ -222,7 +201,6 @@ int main() {
     encode_base32_text();
     compute_moving_average();
     count_negative_numbers_sorted_grid();
-    sort_by_frequency_then_value();
     check_rotation_of_string();
     digit_product();
     polygon_centroid_scaled();
