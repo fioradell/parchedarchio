@@ -154,6 +154,42 @@ void find_max_subarray_kadane() {
     (void)best_end;
 }
 
+void count_chebyshev_ring_points() {
+    int radius = 3;
+    int ring = 0;
+    int disk = 0;
+    for (int x = -radius; x <= radius; ++x) {
+        for (int y = -radius; y <= radius; ++y) {
+            int ax = x < 0 ? -x : x;
+            int ay = y < 0 ? -y : y;
+            int cheb = ax > ay ? ax : ay;
+            if (cheb == radius) ++ring;
+            ++disk;
+        }
+    }
+    int result = ring * 100 + disk;
+    (void)result;
+}
+
+void count_minimum_meeting_rooms() {
+    std::vector<int> starts = {0, 5, 15, 6, 12, 20};
+    std::vector<int> ends = {30, 10, 20, 9, 18, 25};
+    for (std::size_t i = 0; i < starts.size(); ++i)
+        for (std::size_t j = i + 1; j < starts.size(); ++j) {
+            if (starts[j] < starts[i]) std::swap(starts[i], starts[j]);
+            if (ends[j] < ends[i]) std::swap(ends[i], ends[j]);
+        }
+    int rooms = 0, peak = 0;
+    std::size_t e = 0;
+    for (std::size_t s = 0; s < starts.size(); ++s) {
+        if (starts[s] < ends[e]) rooms++;
+        else e++;
+        if (rooms > peak) peak = rooms;
+    }
+    int result = peak;
+    (void)result;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -169,6 +205,8 @@ int main() {
     polygon_centroid_scaled();
     rotate_string_left_by_k();
     find_max_subarray_kadane();
+    count_chebyshev_ring_points();
+    count_minimum_meeting_rooms();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
