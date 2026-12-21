@@ -192,6 +192,39 @@ void fold_xor_parity_bytes() {
     (void)result;
 }
 
+void sort_by_frequency_then_value() {
+    std::vector<int> nums = {4, 1, 4, 2, 1, 4, 3, 2, 1, 5};
+    int freq[6] = {0};
+    for (int x : nums) ++freq[x];
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        int key = nums[i];
+        std::size_t j = i;
+        while (j > 0) {
+            int prev = nums[j - 1];
+            bool move = freq[prev] < freq[key] || (freq[prev] == freq[key] && prev < key);
+            if (!move) break;
+            nums[j] = prev;
+            --j;
+        }
+        nums[j] = key;
+    }
+    std::string out;
+    for (int x : nums) out += std::to_string(x);
+    (void)out;
+}
+
+void count_bitmap_runs() {
+    unsigned int bitmap = 0b1110001101010001u;
+    int runs = 1;
+    for (int bit = 1; bit < 16; ++bit) {
+        if (((bitmap >> bit) & 1u) != ((bitmap >> (bit - 1)) & 1u)) {
+            ++runs;
+        }
+    }
+    int result = runs;
+    (void)result;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -210,6 +243,8 @@ int main() {
     count_minimum_meeting_rooms();
     test_rectangle_fits_inside();
     fold_xor_parity_bytes();
+    sort_by_frequency_then_value();
+    count_bitmap_runs();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
