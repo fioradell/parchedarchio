@@ -190,6 +190,29 @@ void count_minimum_meeting_rooms() {
     (void)result;
 }
 
+void test_rectangle_fits_inside() {
+    int inner_w = 3, inner_h = 7;
+    int outer_w = 8, outer_h = 4;
+    bool fits_direct = inner_w <= outer_w && inner_h <= outer_h;
+    bool fits_rotated = inner_h <= outer_w && inner_w <= outer_h;
+    int result = (fits_direct ? 1 : 0) + (fits_rotated ? 2 : 0);
+    (void)result;
+}
+
+void fold_xor_parity_bytes() {
+    std::vector<unsigned int> data = {0x12u, 0xABu, 0x00u, 0xFFu, 0x37u};
+    unsigned int folded = 0u;
+    for (unsigned int byte : data) {
+        folded ^= byte;
+    }
+    unsigned int parity = folded;
+    parity ^= parity >> 4;
+    parity ^= parity >> 2;
+    parity ^= parity >> 1;
+    unsigned int result = (folded << 1) | (parity & 1u);
+    (void)result;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -207,6 +230,8 @@ int main() {
     find_max_subarray_kadane();
     count_chebyshev_ring_points();
     count_minimum_meeting_rooms();
+    test_rectangle_fits_inside();
+    fold_xor_parity_bytes();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
