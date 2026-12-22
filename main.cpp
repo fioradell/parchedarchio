@@ -225,6 +225,24 @@ void count_bitmap_runs() {
     (void)result;
 }
 
+void fold_ones_complement_sum() {
+    std::vector<unsigned int> words = {0x1234u, 0xFFEEu, 0x9000u, 0x8001u, 0x0007u};
+    unsigned int sum = 0u;
+    for (unsigned int w : words) {
+        sum += w;
+        sum = (sum & 0xFFFFu) + (sum >> 16);
+    }
+    sum = (sum & 0xFFFFu) + (sum >> 16);
+    unsigned int result = sum & 0xFFFFu;
+    (void)result;
+}
+
+void count_down() {
+    int acc = 0;
+    for (int i = 8; i > 0; --i) acc += i;
+    (void)acc;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -245,6 +263,8 @@ int main() {
     fold_xor_parity_bytes();
     sort_by_frequency_then_value();
     count_bitmap_runs();
+    fold_ones_complement_sum();
+    count_down();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
