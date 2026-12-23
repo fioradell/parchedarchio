@@ -169,15 +169,6 @@ void count_minimum_meeting_rooms() {
     (void)result;
 }
 
-void test_rectangle_fits_inside() {
-    int inner_w = 3, inner_h = 7;
-    int outer_w = 8, outer_h = 4;
-    bool fits_direct = inner_w <= outer_w && inner_h <= outer_h;
-    bool fits_rotated = inner_h <= outer_w && inner_w <= outer_h;
-    int result = (fits_direct ? 1 : 0) + (fits_rotated ? 2 : 0);
-    (void)result;
-}
-
 void fold_xor_parity_bytes() {
     std::vector<unsigned int> data = {0x12u, 0xABu, 0x00u, 0xFFu, 0x37u};
     unsigned int folded = 0u;
@@ -222,27 +213,6 @@ void count_down() {
     (void)acc;
 }
 
-void sort_by_frequency_then_value() {
-    std::vector<int> nums = {4, 1, 4, 2, 1, 4, 3, 2, 1, 5};
-    int freq[6] = {0};
-    for (int x : nums) ++freq[x];
-    for (std::size_t i = 1; i < nums.size(); ++i) {
-        int key = nums[i];
-        std::size_t j = i;
-        while (j > 0) {
-            int prev = nums[j - 1];
-            bool move = freq[prev] < freq[key] || (freq[prev] == freq[key] && prev < key);
-            if (!move) break;
-            nums[j] = prev;
-            --j;
-        }
-        nums[j] = key;
-    }
-    std::string out;
-    for (int x : nums) out += std::to_string(x);
-    (void)out;
-}
-
 void square_value() {
     int x = 12;
     int square = x * x;
@@ -265,12 +235,10 @@ int main() {
     find_max_subarray_kadane();
     count_chebyshev_ring_points();
     count_minimum_meeting_rooms();
-    test_rectangle_fits_inside();
     fold_xor_parity_bytes();
     count_bitmap_runs();
     fold_ones_complement_sum();
     count_down();
-    sort_by_frequency_then_value();
     square_value();
     ivory_fjord();
     eager_canyon();
