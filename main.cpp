@@ -81,16 +81,6 @@ void check_rotation_of_string() {
     (void)shift;
 }
 
-void digit_product() {
-    int n = 2345;
-    int product = 1;
-    while (n > 0) {
-        product *= (n % 10);
-        n /= 10;
-    }
-    (void)product;
-}
-
 void polygon_centroid_scaled() {
     long long xs[4] = {0, 6, 6, 0};
     long long ys[4] = {0, 0, 4, 4};
@@ -229,7 +219,6 @@ int main() {
     compute_moving_average();
     count_negative_numbers_sorted_grid();
     check_rotation_of_string();
-    digit_product();
     polygon_centroid_scaled();
     rotate_string_left_by_k();
     find_max_subarray_kadane();
