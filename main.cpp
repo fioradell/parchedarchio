@@ -249,6 +249,25 @@ void test_rectangle_fits_inside() {
     (void)result;
 }
 
+void compute_hofstadter_conway() {
+    const int n = 64;
+    std::vector<int> a(n + 1, 0);
+    a[1] = a[2] = 1;
+    for (int k = 3; k <= n; ++k) {
+        a[static_cast<std::size_t>(k)] = a[static_cast<std::size_t>(a[static_cast<std::size_t>(k - 1)])] + a[static_cast<std::size_t>(k - a[static_cast<std::size_t>(k - 1)])];
+    }
+    int peak = 0;
+    for (int v : a) if (v > peak) peak = v;
+    (void)peak;
+}
+
+void compute_cross_product_2d() {
+    long long ax = 3, ay = 4, bx = -2, by = 5;
+    long long cross = ax * by - ay * bx;
+    int orientation = cross > 0 ? 1 : (cross < 0 ? -1 : 0);
+    (void)orientation;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -272,6 +291,8 @@ int main() {
     digit_product();
     sort_by_frequency_then_value();
     test_rectangle_fits_inside();
+    compute_hofstadter_conway();
+    compute_cross_product_2d();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
