@@ -268,6 +268,33 @@ void compute_cross_product_2d() {
     (void)orientation;
 }
 
+void compute_perpendicular_vector() {
+    long long vx = 7, vy = -2;
+    long long left_x = -vy, left_y = vx;
+    long long right_x = vy, right_y = -vx;
+    long long dot_left = vx * left_x + vy * left_y;
+    long long cross_left = vx * left_y - vy * left_x;
+    long long result = cross_left + dot_left + right_x + right_y;
+    (void)result;
+}
+
+void squared_distance_point_to_aabb() {
+    long long box[4] = {0, 0, 4, 3};
+    long long points[3][2] = {{6, 5}, {2, 2}, {-3, 1}};
+    long long total = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long px = points[i][0], py = points[i][1];
+        long long dx = 0, dy = 0;
+        if (px < box[0]) dx = box[0] - px;
+        else if (px > box[2]) dx = px - box[2];
+        if (py < box[1]) dy = box[1] - py;
+        else if (py > box[3]) dy = py - box[3];
+        total += dx * dx + dy * dy;
+    }
+    long long result = total;
+    (void)result;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -293,6 +320,8 @@ int main() {
     test_rectangle_fits_inside();
     compute_hofstadter_conway();
     compute_cross_product_2d();
+    compute_perpendicular_vector();
+    squared_distance_point_to_aabb();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
