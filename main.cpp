@@ -295,6 +295,40 @@ void squared_distance_point_to_aabb() {
     (void)result;
 }
 
+void count_polyline_turns() {
+    int xs[7] = {0, 1, 2, 2, 3, 4, 4};
+    int ys[7] = {0, 0, 0, 1, 1, 2, 3};
+    int turns = 0;
+    for (int i = 1; i < 6; ++i) {
+        long long d1x = xs[i] - xs[i - 1], d1y = ys[i] - ys[i - 1];
+        long long d2x = xs[i + 1] - xs[i], d2y = ys[i + 1] - ys[i];
+        if (d1x * d2y - d1y * d2x != 0) {
+            ++turns;
+        }
+    }
+    int result = turns;
+    (void)result;
+}
+
+void binary_search_exact_match() {
+    const int table[10] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+    int targets[4] = {23, 4, 91, 50};
+    int found_count = 0;
+    int index_sum = 0;
+    for (int target : targets) {
+        int lo = 0, hi = 9, hit = -1;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (table[mid] == target) { hit = mid; break; }
+            if (table[mid] < target) lo = mid + 1;
+            else hi = mid - 1;
+        }
+        if (hit >= 0) { ++found_count; index_sum += hit; }
+    }
+    (void)found_count;
+    (void)index_sum;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -322,6 +356,8 @@ int main() {
     compute_cross_product_2d();
     compute_perpendicular_vector();
     squared_distance_point_to_aabb();
+    count_polyline_turns();
+    binary_search_exact_match();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
