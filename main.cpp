@@ -329,6 +329,39 @@ void binary_search_exact_match() {
     (void)index_sum;
 }
 
+void compute_radical_of_integer() {
+    long long n = 504;
+    long long radical = 1;
+    for (long long p = 2; p * p <= n; ++p) {
+        if (n % p == 0) {
+            radical *= p;
+            do { n /= p; } while (n % p == 0);
+        }
+    }
+    if (n > 1) radical *= n;
+    (void)radical;
+}
+
+void find_maximum_submatrix_sum() {
+    std::vector<std::vector<int>> m = {{1, 2, -1, -4}, {-8, -3, 4, 2}, {3, 8, 10, 1}, {-4, -1, 1, 7}};
+    int rows = static_cast<int>(m.size()), cols = static_cast<int>(m[0].size());
+    int best = m[0][0];
+    for (int left = 0; left < cols; ++left) {
+        std::vector<int> temp(rows, 0);
+        for (int right = left; right < cols; ++right) {
+            for (int r = 0; r < rows; ++r) temp[r] += m[r][right];
+            int current = temp[0], local_best = temp[0];
+            for (int r = 1; r < rows; ++r) {
+                current = temp[r] > current + temp[r] ? temp[r] : current + temp[r];
+                if (current > local_best) local_best = current;
+            }
+            if (local_best > best) best = local_best;
+        }
+    }
+    int result = best;
+    (void)result;
+}
+
 extern "C" int silver_boulder();
 extern "C" void ivory_fjord();
 extern "C" void eager_canyon();
@@ -358,6 +391,8 @@ int main() {
     squared_distance_point_to_aabb();
     count_polyline_turns();
     binary_search_exact_match();
+    compute_radical_of_integer();
+    find_maximum_submatrix_sum();
     ivory_fjord();
     eager_canyon();
     return silver_boulder();
